@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GeekFoods</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: #111827; background: #fff; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem; height: 64px;
+      background: #fff; border-bottom: 1px solid #e5e7eb;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 18px; color: #111827; cursor: pointer; text-decoration: none; }
+    .logo-icon {
+      width: 30px; height: 30px; border-radius: 50%; background: #E8334A;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 14px; font-weight: 700;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 14px; color: #6b7280;
+      transition: color 0.2s; font-weight: 400;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #111827; font-weight: 600; }
+    .btn-primary {
+      background: #E8334A; color: white; border: none;
+      padding: 10px 22px; border-radius: 7px;
+      font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; height: 420px; overflow: hidden;
+      background: #111; display: flex; align-items: center;
+    }
+    .hero-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.52;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.05) 65%);
+    }
+    .hero-content { position: relative; z-index: 2; padding: 0 3rem; max-width: 520px; }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px; font-weight: 800; color: white; line-height: 1.12; margin-bottom: 1rem;
+    }
+    .hero-title span { color: #E8334A; font-style: italic; }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.75); margin-bottom: 1.75rem; line-height: 1.65; }
+    .hero-btns { display: flex; gap: 14px; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.12); color: white;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      padding: 10px 22px; border-radius: 7px;
+      font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+
+    /* ── SPLIT SECTION ── */
+    .split-section { padding: 4rem 2.5rem 2.5rem; }
+    .split-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: #f3f4f6; border-radius: 14px; overflow: hidden;
+    }
+    .split-img { height: 360px; overflow: hidden; }
+    .split-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .split-body {
+      padding: 3.5rem 3rem; display: flex;
+      flex-direction: column; justify-content: center; gap: 0;
+    }
+    .section-label {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #E8334A; margin-bottom: 0.6rem;
+    }
+    .split-title {
+      font-family: 'Playfair Display', serif; font-size: 28px;
+      font-weight: 700; line-height: 1.3; color: #111827; margin-bottom: 1.1rem;
+    }
+    .split-text { font-size: 14px; color: #6b7280; line-height: 1.75; margin-bottom: 1.75rem; }
+    .btn-purple {
+      background: #5A50D9; color: white; border: none;
+      padding: 12px 26px; border-radius: 7px;
+      font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: opacity 0.2s; width: fit-content;
+    }
+    .btn-purple:hover { opacity: 0.88; }
+
+    /* ── REVIEWS ── */
+    .reviews-section { padding: 3.5rem 2.5rem; }
+    .reviews-header { text-align: center; margin-bottom: 2.5rem; }
+    .reviews-title { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: #111827; margin-top: 0.4rem; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .review-card {
+      background: #fff; border: 1px solid #e5e7eb;
+      border-radius: 12px; padding: 1.4rem;
+      transition: box-shadow 0.2s;
+    }
+    .review-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    .review-text { font-size: 13.5px; color: #6b7280; line-height: 1.7; margin-bottom: 1.1rem; }
+    .reviewer { display: flex; align-items: center; gap: 11px; }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #dbeafe; display: flex; align-items: center;
+      justify-content: center; font-size: 12px; font-weight: 700;
+      color: #1d4ed8; flex-shrink: 0;
+    }
+    .reviewer-name { font-size: 13px; font-weight: 600; color: #111827; }
+    .reviewer-role { font-size: 11.5px; color: #9ca3af; margin-top: 2px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #f9fafb; border-top: 1px solid #e5e7eb;
+      padding: 3.5rem 2.5rem 2rem; text-align: center;
+    }
+    .footer-logo {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; font-family: 'DM Sans', sans-serif;
+      font-size: 22px; font-weight: 700; color: #111827; margin-bottom: 0.75rem;
+    }
+    .footer-desc { font-size: 13px; color: #6b7280; max-width: 380px; margin: 0 auto 1.75rem; line-height: 1.7; }
+    .footer-links { display: flex; justify-content: center; gap: 2.5rem; list-style: none; margin-bottom: 2rem; }
+    .footer-links a { font-size: 13px; color: #6b7280; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: #111827; }
+    .social-icons { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.75rem; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid #d1d5db; display: flex; align-items: center;
+      justify-content: center; cursor: pointer; background: transparent;
+      transition: background 0.2s;
+    }
+    .social-btn:hover { background: #f3f4f6; }
+    .footer-copy { font-size: 12px; color: #9ca3af; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-title { font-size: 32px; }
+      .split-grid { grid-template-columns: 1fr; }
+      .split-img { height: 220px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .footer-links { flex-wrap: wrap; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <a class="logo" href="#">
+    <div class="logo-icon">G</div>
+    GeekFoods
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#">Quote</a></li>
+    <li><a href="#">Restaurants</a></li>
+    <li><a href="#">Foods</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="btn-primary">Get started</button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <img
+    class="hero-img"
+    src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=80"
+    alt="Modern kitchen dining area"
+  />
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">
+      Let us find your<br>
+      <span>Forever Food.</span>
+    </h1>
+    <p class="hero-sub">
+      Discover the perfect meal for every moment. From cozy dinners
+      to grand feasts — we curate it all, just for you.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary">Search Now</button>
+      <button class="btn-ghost">Know more</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── SPLIT / ABOUT ── -->
+<section class="split-section">
+  <div class="split-grid">
+    <div class="split-img">
+      <img
+        src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80"
+        alt="Beautiful house"
+      />
+    </div>
+    <div class="split-body">
+      <p class="section-label">Our Story</p>
+      <h2 class="split-title">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore, debitis.
+      </h2>
+      <p class="split-text">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid, molestiae!
+        Quidem est esse numquam odio deleniti, beatae, magni dolores provident quaerat
+        totam eos, aperiam architecto eius quis quibusdam fugiat dicta.
+      </p>
+      <button class="btn-purple">Get in Touch</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section class="reviews-section">
+  <div class="reviews-header">
+    <p class="section-label">Testimonials</p>
+    <h2 class="reviews-title">What our customers say</h2>
+  </div>
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <p class="review-text">The experience was absolutely phenomenal. Finding my favourite cuisines was easier than ever. I have been using GeekFoods for months and it never disappoints — every order arrives fresh and delightful.</p>
+      <div class="reviewer">
+        <div class="avatar">GL</div>
+        <div>
+          <div class="reviewer-name">Gladis Lennon</div>
+          <div class="reviewer-role">Head of SEO</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <p class="review-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio beatae incidunt perferendis soluta facilis voluptas dicta repudiandae quasi asperiores libero, exercitationem molestiae autem sapiente dolore nulla non consequatur.</p>
+      <div class="reviewer">
+        <div class="avatar">GL</div>
+        <div>
+          <div class="reviewer-name">Gladis Lennon</div>
+          <div class="reviewer-role">Head of SEO</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <p class="review-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi a voluptatum quidem nulla quisquam natus velit provident earum esse, odio numquam labore recusandae similique sunt.</p>
+      <div class="reviewer">
+        <div class="avatar">GL</div>
+        <div>
+          <div class="reviewer-name">Gladis Lennon</div>
+          <div class="reviewer-role">Head of SEO</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <p class="review-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime minima dicta amet, molestiae aliquam incidunt suscipit recusandae labore ratione doloremque, architecto et illo minus quo tenetur ducimus, voluptatibus repellendus.</p>
+      <div class="reviewer">
+        <div class="avatar">GL</div>
+        <div>
+          <div class="reviewer-name">Gladis Lennon</div>
+          <div class="reviewer-role">Head of SEO</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <p class="review-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus doloribus eius aut unde, dolores accusantium! GeekFoods delivers every promise fast, fresh, and affordable every week.</p>
+      <div class="reviewer">
+        <div class="avatar">GL</div>
+        <div>
+          <div class="reviewer-name">Gladis Lennon</div>
+          <div class="reviewer-role">Head of SEO</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <p class="review-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius ut necessitatibus, repudiandae qui dolor minima. The team behind GeekFoods truly cares about quality in every interaction.</p>
+      <div class="reviewer">
+        <div class="avatar">GL</div>
+        <div>
+          <div class="reviewer-name">Gladis Lennon</div>
+          <div class="reviewer-role">Head of SEO</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <circle cx="14" cy="14" r="14" fill="#1D9E75"/>
+      <path d="M7 17c2-5 6-8 7-8s5 3 7 8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      <path d="M10 17c1-3 2.5-5 4-5s3 2 4 5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    logoipsum
+  </div>
+  <p class="footer-desc">
+    Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+    Incidunt consequuntur amet culpa cum itaque neque.
+  </p>
+  <ul class="footer-links">
+    <li><a href="#">About</a></li>
+    <li><a href="#">Careers</a></li>
+    <li><a href="#">History</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Projects</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <div class="social-icons">
+    <!-- Facebook -->
+    <button class="social-btn" aria-label="Facebook">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+      </svg>
+    </button>
+    <!-- Instagram -->
+    <button class="social-btn" aria-label="Instagram">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+    </button>
+    <!-- Twitter -->
+    <button class="social-btn" aria-label="Twitter">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
+        <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+      </svg>
+    </button>
+    <!-- GitHub -->
+    <button class="social-btn" aria-label="GitHub">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+      </svg>
+    </button>
+    <!-- Dribbble -->
+    <button class="social-btn" aria-label="Dribbble">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/>
+      </svg>
+    </button>
+  </div>
+  <p class="footer-copy">© 2026 GeekFoods. All rights reserved.</p>
+</footer>
+
+<script>
+  // Active nav link highlight on click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
